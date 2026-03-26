@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tanishq Rawat portfolio showcasing experience, projects, and research.">
+    <title>Tanishq Rawat - Portfolio</title>
+    <link rel="icon" type="image/png" href="portfolio.png">
+    
+    <!-- Google Fonts for Ultra-Brutalist Minimalism -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- We use SplitType for kinetic text but load it robustly -->
+    <script src="https://unpkg.com/split-type"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Cache Busted Styles -->
+    <link rel="stylesheet" href="styles.css?v=3000">
+    <link rel="stylesheet" href="animations-premium.css?v=3000">
+</head>
+<body>
+    
+    <!-- ========== PRELOADER ========== -->
+    <div class="preloader-wrapper" id="preloader">
+        <div class="preloader-initials">
+            <span class="preloader-char">T</span>
+            <span class="preloader-char">R</span>
+        </div>
+        <div class="preloader-progress" id="preloader-progress">0%</div>
+    </div>
+
+    <!-- ========== LIVE STATUS INDICATOR ========== -->
+    <div class="live-status" id="live-status">
+        <div class="status-dot"></div>
+        <span>AVAILABLE</span>
+    </div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Noise Texture Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- 🌟 NEW: Floating Pill Navbar 🌟 -->
+    <header id="main-header" class="floating-header">
+        <nav id="desktop-nav">
+            <a href="#profile" class="logo magnetic" data-magnetic-strength="10">TR.</a>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-item magnetic-link" data-text="About">About</a></li>
+                <li><a href="#skills" class="nav-item magnetic-link" data-text="Skills">Skills</a></li>
+                <li><a href="#experience" class="nav-item magnetic-link" data-text="Experience">Experience</a></li>
+                <li><a href="#projects" class="nav-item magnetic-link" data-text="Work">Work</a></li>
+                <li><a href="#research" class="nav-item magnetic-link" data-text="Research">Research</a></li>
+                <li><a href="#contact" class="nav-item magnetic-link" data-text="Contact">Contact</a></li>
+                <li><a id="secret-admin-link" class="secret-admin-link" href="admin.html" target="_blank" rel="noopener" aria-label="Admin Access">◌</a></li>
+            </ul>
+            <div class="hamburger-menu magnetic" onclick="toggleMenu()" data-magnetic-strength="20">
+                <span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobile-menu">
+        <div class="close-menu hover-reveal" onclick="toggleMenu()" data-text="CLOSE">CLOSE</div>
+        <ul class="mobile-nav-links">
+            <li><a href="#about" class="hover-reveal" onclick="toggleMenu()" data-text="About">About</a></li>
+            <li><a href="#skills" class="hover-reveal" onclick="toggleMenu()" data-text="Skills">Skills</a></li>
+            <li><a href="#experience" class="hover-reveal" onclick="toggleMenu()" data-text="Experience">Experience</a></li>
+            <li><a href="#projects" class="hover-reveal" onclick="toggleMenu()" data-text="Work">Work</a></li>
+            <li><a href="#research" class="hover-reveal" onclick="toggleMenu()" data-text="Research">Research</a></li>
+            <li><a href="#contact" class="hover-reveal" onclick="toggleMenu()" data-text="Contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+            
+            <!-- 1. Pure Typography Brutalist Hero -->
+            <section id="profile" class="hero-section">
+                <div class="hero-diagonal-bg" aria-hidden="true">
+                    <div class="hero-diagonal-track t0">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t1">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t2">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t3">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t4">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t5">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t6">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t7">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t8">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t9">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t10">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t11">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                    <div class="hero-diagonal-track t12">
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                        <span>TANISHQ RAWAT</span>
+                    </div>
+                </div>
+                <div class="hero-top">
+                    <p class="hero-meta reveal-up">SOFTWARE ENGINEER</p>
+                    <p class="hero-meta reveal-up">AI ENTHUSIAST</p>
+                    <p class="hero-meta reveal-up">NEW DELHI, INDIA</p>
+                </div>
+                
+                <!-- Fixed Line Height overlaps by wrapping them cleanly -->
+                <div class="hero-title-wrapper">
+                    <h1 class="hero-title title split-chars type-mask">TANISHQ</h1>
+                    <h1 class="hero-title title split-chars title-outline" data-text="RAWAT">RAWAT</h1>
+                </div>
+
+                <div class="hero-bottom layout-grid">
+                    <div class="socials" id="socials-container">
+                        <a target="_blank" href="https://www.linkedin.com/in/tanishq-rawat-132a64316" rel="noopener" class="magnetic btn-link hover-reveal" data-magnetic-strength="20" data-text="LINKEDIN">LINKEDIN</a>
+                        <a target="_blank" href="https://github.com/TaniRawat" rel="noopener" class="magnetic btn-link hover-reveal" data-magnetic-strength="20" data-text="GITHUB">GITHUB</a>
+                    </div>
+                    <div class="scroll-down-wrapper">
+                        <div class="scroll-text">SCROLL</div>
+                        <div class="scroll-line"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Dark Block About Scene -->
+            <section id="about" class="about-section invert-section py-20">
+                <div class="layout-grid">
+                    <div class="about-left">
+                        <p class="section-tag reveal-up">About</p>
+                        <h2 class="section-heading about-heading split-lines">Building<br>Simplicity<br>Through<br>Complexity.</h2>
+                    </div>
+                    <div class="about-right">
+                        <div class="about-copy-stack">
+                            <p class="about-text reveal-up">
+                                I'm a developer focused on constructing robust, user-first products with a strong bias for <span class="text-highlight">clean architecture</span>, thoughtful interfaces, and <span class="text-highlight">practical AI</span> that solves real problems.
+                            </p>
+
+                            <div class="about-marquee" aria-hidden="true">
+                                <span>System Design</span>
+                                <span>Computer Vision</span>
+                                <span>AI Products</span>
+                                <span>Full-Stack Builds</span>
+                            </div>
+
+                            <div class="stat-row">
+                                <div class="stat-block">
+                                    <h3 class="stat-num" id="count-projects">0</h3>
+                                    <p class="stat-lbl">PROJECTS</p>
+                                </div>
+                                <div class="stat-block">
+                                    <h3 class="stat-num" id="count-skills">0</h3>
+                                    <p class="stat-lbl">SKILLS</p>
+                                </div>
+                                <div class="stat-block">
+                                    <h3 class="stat-num" id="count-research">0</h3>
+                                    <p class="stat-lbl">RESEARCH</p>
+                                </div>
+                            </div>
+
+                            <div id="resume-details" class="resume-panel reveal-up">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Kinetic Typography Skills List -->
+            <section id="skills" class="skills-section py-20">
+                <div class="layout-grid" style="position: relative; z-index: 2;">
+                    <div class="section-header-block no-border has-loop-watermark">
+                        <h2 class="massive-watermark loop-watermark" data-loop-text="CAPABILITIES" data-loop-duration="40s" aria-hidden="true">CAPABILITIES</h2>
+                        <h2 class="section-heading split-lines">TECHNICAL SKILLS</h2>
+                    </div>
+                    <div class="skills-content" id="skills-container-inject">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Stark Timeline -->
+            <section id="experience" class="experience-section invert-section py-20">
+                <div class="layout-grid">
+                    <div class="section-header-block">
+                        <h2 class="section-heading split-chars">EXPERIENCE</h2>
+                    </div>
+                    <div class="timeline-wrap" id="experience-container-inject">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Massive Brutalist Work Gallery -->
+            <section id="projects" class="projects-section py-20">
+                <div class="layout-grid projects-header-grid">
+                    <div class="section-header-block has-loop-watermark">
+                        <h2 class="massive-watermark project-watermark loop-watermark" data-loop-text="SHOWCASE" data-loop-duration="44s" aria-hidden="true">SHOWCASE</h2>
+                        <h2 class="section-heading split-chars">WORK</h2>
+                    </div>
+                </div>
+                <div class="horizontal-container">
+                    <div class="horizontal-scroll" id="projects-container-inject">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Research Section -->
+            <section id="research" class="research-section invert-section py-20">
+                <div class="layout-grid">
+                    <div class="section-header-block">
+                        <h2 class="section-heading split-chars">RESEARCH</h2>
+                    </div>
+                    <div class="grid-research" id="research-container-inject">
+                         <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Bold Contact -->
+            <section id="contact" class="contact-section invert-section py-20">
+                 <p class="contact-eyebrow reveal-up">Available for new opportunities</p>
+                 <div class="contact-heading-wrap">
+                    <h2 class="footer-huge-title split-chars type-mask">LET'S BUILD</h2>
+                    <h2 class="footer-huge-title title-outline split-chars">TOGETHER.</h2>
+                 </div>
+                 <p class="contact-copy reveal-up">Open to software engineering, AI, and product-focused roles. Reach out directly or review the Resume.</p>
+                 
+                 <div class="contact-grid mt-10">
+                     <a class="magnetic btn-massive hover-reveal" href="mailto:tanishq24.rawat@gmail.com" target="_blank" rel="noopener" data-magnetic-strength="40" data-text="EMAIL">EMAIL</a>
+                     <a class="magnetic btn-massive hover-reveal" href="https://www.linkedin.com/in/TaniRawat24/" target="_blank" rel="noopener" data-magnetic-strength="40" data-text="LINKEDIN">LINKEDIN</a>
+                 </div>
+            </section>
+
+            <!-- Minimalist Footer -->
+            <footer class="invert-section">
+                <div class="layout-grid footer-bottom">
+                    <a href="#profile" class="logo">TR.</a>
+                    <div class="footer-copy">Tanishq Rawat ©<br></div>
+                    <div class="footer-social-icons">
+                        <a class="footer-icon-link magnetic" data-magnetic-strength="14" href="https://wa.me/919315322133" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+                        <a class="footer-icon-link magnetic" data-magnetic-strength="14" href="https://www.instagram.com/tanishq__rawat__?igsh=MTU0NmI2eW5tbnppcw==" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                        <a class="footer-icon-link magnetic" data-magnetic-strength="14" href="https://github.com/TaniRawat" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+                        <a class="footer-icon-link magnetic" data-magnetic-strength="14" href="https://leetcode.com/u/eqdglfGfvo/" target="_blank" rel="noopener" aria-label="LeetCode"><i class="bi bi-code-slash" aria-hidden="true"></i></a>
+                        <a class="footer-icon-link magnetic" data-magnetic-strength="14" href="https://www.linkedin.com/in/TaniRawat24/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Cache Busted App Script -->
+    <script src="site-config.js"></script>
+    <script src="app.js?v=3000"></script>
+</body>
+</html>
